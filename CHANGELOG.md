@@ -1,3 +1,11 @@
+## 0.15.6
+
+- **A WebRTC call to a server that is slow to answer connects** (iOS and Android 0.15.6): once a dial of a call has
+  missed its half second, later dials of that call wait 3 seconds for the answer, and a registration refused on a
+  fresh connection asks for a new credential, once per call. Nothing to change in your code.
+- Builds on the platforms' 0.15.6: link `GraineInApp` and `GraineInAppRTC` 0.15.6 in your iOS app; the Android side
+  builds on `ai.graine:inapp-android` 0.15.6.
+
 ## 0.15.5
 
 - **The agent's greeting no longer waits out its hold when the call's control connection reconnects** (iOS and Android
