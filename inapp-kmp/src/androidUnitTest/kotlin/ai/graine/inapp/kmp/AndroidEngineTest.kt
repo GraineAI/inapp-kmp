@@ -928,6 +928,34 @@ class AndroidEngineTest {
     }
 
     @Test
+    fun theMissedCallOfAUserWhoSignedOutIsNotTheNextUsers() {
+        start()
+        val c = ring()
+        val l = port.callListeners.single()
+        l.onIncomingCall(c)
+        port.callState = NativeCallState.RINGING; port.call = c
+        l.onCallOutcome("c1", NativeOutcome(NativeOutcome.Kind.MISSED, callId = "c1", hosted = true))
+        port.call = null; port.callState = NativeCallState.IDLE
+        l.onCallState(NativeCallState.IDLE, null)
+        assertEquals("c1", heard.calls!!.missedCall!!.callId)
+
+        // Another call's word is not this one's.
+        l.onMissedCallCleared("c9")
+        assertEquals("c1", heard.calls!!.missedCall!!.callId)
+
+        // The Android SDK says it when the user that call rang for signs out, or someone else signs in.
+        l.onMissedCallCleared("c1")
+        assertNull("the next user is not shown it", heard.calls!!.missedCall)
+        assertFalse("and no call screen stays up for it", heard.calls!!.showsCallScreen)
+        assertEquals(GraineCallPhase.IDLE, heard.calls!!.phase)
+
+        // Nor can they call it back: what they place is their own call.
+        front = Activity()
+        engine.callsCallBack()
+        assertEquals(null to null, port.callBackArgs)
+    }
+
+    @Test
     fun aRingWhileAnotherCallIsLiveIsBusy() {
         start()
         port.call = ring("live")

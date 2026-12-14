@@ -42,7 +42,7 @@ enum class GraineCallPhase(
     RECONNECTING("reconnecting"),
     /** The call is over — its last moment on screen. */
     ENDED("ended"),
-    /** A ring nobody answered ([GraineCallInfo.missedCall]), until the user calls back, dismisses it, or another call rings or is placed. */
+    /** A ring nobody answered ([GraineCallInfo.missedCall]), until the user calls back, dismisses it or signs out, or another call rings or is placed. */
     MISSED("missed"),
     ;
 
@@ -174,7 +174,7 @@ data class GraineCallInfo(
     val agentSpeaking: Boolean = false,
     /** The last line said, while a call is live. */
     val caption: GraineCaption? = null,
-    /** The last ring nobody answered, until it is called back or dismissed. */
+    /** The last ring nobody answered, until it is called back or dismissed, or the user it rang for signs out. */
     val missedCall: GraineMissedCall? = null,
     /**
      * The agent the call is with, by the name it was configured under

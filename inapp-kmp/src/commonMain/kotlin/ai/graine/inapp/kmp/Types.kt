@@ -252,7 +252,7 @@ data class GraineSession(
     val memoryEnabled: Boolean?,
     /** The trait that names the user (Agent → Memory → Who is the user?): `user_id` unless the dashboard chose another. */
     val identityField: String = "user_id",
-    /** How many devices one user may use the agent on. */
+    /** How many devices one user may use the agent on: 1–10. */
     val devicesPerUser: Int = 2,
     val schedulingRules: GraineSchedulingRules = GraineSchedulingRules(),
     /** The actions the agent is given (Embed & Widgets → actions). */

@@ -404,6 +404,13 @@ internal class AndroidEngine(
             publishCalls()
         }
 
+        /** The user it rang for signed out, or someone else signed in: not the next one's to see, nor to call back. */
+        override fun onMissedCallCleared(callId: String) {
+            if (missed?.callId != callId) return
+            missed = null
+            publishCalls()
+        }
+
         override fun onCallCaption(role: Role, text: String, live: Boolean) {
             caption = GraineCaption(AndroidMapping.role(role), text, live)
             publishCalls()

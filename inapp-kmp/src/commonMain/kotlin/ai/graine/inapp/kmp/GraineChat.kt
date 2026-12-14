@@ -6,7 +6,7 @@ import kotlinx.datetime.Instant
 
 /** Where one of the user's messages is. */
 enum class GraineDelivery {
-    /** On its way: typed while the chat was not connected, sent as soon as it is. */
+    /** Waiting to go: typed while the chat was not connected, or before the agent's opening was over — 2 seconds at most — and sent then. */
     SENDING,
     SENT,
     /** The chat could not reconnect to send it. [GraineChat.retry] tries again. */

@@ -1,3 +1,33 @@
+## 0.15.7
+
+- **A user who signs out is signed out on the phone, even after the app restarts** (iOS and Android 0.15.7): the next
+  `Graine.identify(...)` with someone else, or `Graine.identify(null)`, signs out the user who left, so the phone is no
+  longer rung for their booked calls. A sign-out that got no answer (no network) is sent again when the app comes to the
+  front, a few times while it stays open, and at the next launch. Call `Graine.identify(null)` when a user signs out,
+  and `Graine.identify(...)` or `Graine.identify(null)` at every launch.
+- **A user who signs out and back in is rung again straight away** (iOS and Android 0.15.7). Signing out takes the
+  user's link off the phone, and the SDK now puts it back whenever they return. Until now that could wait for the next
+  day's registration.
+- **`Graine.identify(null)` counts without a network** (iOS and Android 0.15.7). Said before the agent's settings had
+  loaded, with the app closed after it, it is kept: the user is signed out at the next launch that reaches Graine.
+- **One user's calls never show for the next** (iOS and Android 0.15.7). `Graine.scheduledCalls()` asked for one user
+  answers for whoever is signed in when it comes back. `Graine.chat.upcomingCalls` empties the moment the user changes,
+  and fills with the new user's calls. `missedCall` in `Graine.calls.state` goes with the user it rang for.
+- **The agent's welcome comes first in the chat** (iOS and Android 0.15.7): a message typed before the welcome is over,
+  while the chat connects or just after, waits for it, at most 2 seconds, and goes right after it.
+- **A busy moment adds no connections** (iOS and Android 0.15.7): when Graine answers the chat's ticket with 429, the
+  chat waits and asks again on its usual back-off, never another way in.
+- **`devicesPerUser` is the number set in the dashboard** (iOS and Android 0.15.7): an agent set to 6 to 10 devices per
+  user was read as 5. Only the number your app reads was wrong: how many devices a user has is decided by Graine.
+- Builds on the platforms' 0.15.7: link `GraineInApp` and `GraineInAppRTC` 0.15.7 in your iOS app; the Android side
+  builds on `ai.graine:inapp-android` 0.15.7.
+- **With CocoaPods, name the iOS SDK's repository and tag** in the `Podfile`:
+  `pod 'GraineInApp', :git => 'https://github.com/GraineAI/inapp-ios.git', :tag => '0.15.7'`. The CocoaPods registry
+  takes no new versions since 2 December 2026, and the newest `GraineInApp` there is too old for this library. The README
+  has the line for Kotlin's CocoaPods plugin. Swift Package Manager is as before.
+- **`ai.graine:inapp-kmp-compose` stays at 0.15.6**: nothing in it changed. Keep both lines, `inapp-kmp` at 0.15.7 and
+  `inapp-kmp-compose` at 0.15.6; they work together.
+
 ## 0.15.6
 
 - **A WebRTC call to a server that is slow to answer connects** (iOS and Android 0.15.6): once a dial of a call has
