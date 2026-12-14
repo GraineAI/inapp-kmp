@@ -10,8 +10,7 @@ plugins {
     `maven-publish`
 }
 
-// Its own version, the one its code last changed in (gradle.properties).
-version = providers.gradleProperty("GRAINE_COMPOSE_VERSION").get()
+version = providers.gradleProperty("GRAINE_VERSION").get()
 
 /** As in inapp-kmp: `-Pgraine.kmp.ios=false` builds the Android side alone. Never publish that way. */
 val iosEnabled = providers.gradleProperty("graine.kmp.ios").orNull != "false"

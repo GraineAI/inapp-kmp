@@ -13,6 +13,15 @@ Every public function and type: https://www.graine.ai/docs/in-app/reference/kotl
 ## Install
 
 ```kotlin
+// settings.gradle.kts
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven("https://maven.graine.ai") { content { includeGroup("ai.graine") } }
+    }
+}
+
 // shared/build.gradle.kts
 kotlin {
     androidTarget()
@@ -20,14 +29,15 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             implementation("ai.graine:inapp-kmp:0.15.7")
-            implementation("ai.graine:inapp-kmp-compose:0.15.6")   // the chat, call screen and voice bar for Compose Multiplatform
+            implementation("ai.graine:inapp-kmp-compose:0.15.7")   // the chat, call screen and voice bar for Compose Multiplatform
         }
     }
 }
 ```
 
-Both lines, each at the version shown. `inapp-kmp-compose` has a version of its own:
-it moves only when the composables change, and 0.15.6 is its newest.
+The `maven` line asks [Graine's Maven repository](https://maven.graine.ai) for Graine's
+libraries and nothing else. It lists every version and what it changed. Every file
+there is signed, and [Gradle can check each one](https://www.graine.ai/docs/in-app/maven).
 
 Kotlin 2.1.20 or newer. The library depends on kotlinx-coroutines and
 kotlinx-datetime only (Compose for the `-compose` artifact). In the dashboard,
@@ -352,7 +362,7 @@ refresher, and sends the request once more — and then the `GraineException`'s
 | `AppNotVerified` | The agent requires a verified app and this install has no valid app pass: add Play Integrity or the App Attest capability, check the setup, or register this build's debug token |
 | `IdentityUnverified` | The agent requires verified users and this identity is not verified: pass an identity token to `identify`, or set `identityTokenRefresher`. Memories, past sessions and booking are refused; a conversation goes ahead without memory |
 
-On iOS these need `GraineInApp` 0.14.4 or later; link 0.14.5, the version of this library.
+On iOS these need `GraineInApp` 0.14.4 or later: link the version [Install → iOS](#ios) names.
 
 ## Server tokens
 

@@ -25,8 +25,10 @@
   `pod 'GraineInApp', :git => 'https://github.com/GraineAI/inapp-ios.git', :tag => '0.15.7'`. The CocoaPods registry
   takes no new versions since 2 December 2026, and the newest `GraineInApp` there is too old for this library. The README
   has the line for Kotlin's CocoaPods plugin. Swift Package Manager is as before.
-- **`ai.graine:inapp-kmp-compose` stays at 0.15.6**: nothing in it changed. Keep both lines, `inapp-kmp` at 0.15.7 and
-  `inapp-kmp-compose` at 0.15.6; they work together.
+- **`ai.graine:inapp-kmp-compose` is 0.15.7 too**, so both lines have the same number. It is on Graine's own Maven
+  repository, [maven.graine.ai](https://maven.graine.ai): your build needs the one line the
+  [guide](https://www.graine.ai/docs/in-app/maven) shows. Nothing in it changed, and 0.15.6, on Maven Central, works with
+  `inapp-kmp` 0.15.7 as well.
 
 ## 0.15.6
 

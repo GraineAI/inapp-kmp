@@ -10,8 +10,8 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
-        // Another place to find the Android SDK it builds on: -Pgraine.extraRepository=<url>.
-        providers.gradleProperty("graine.extraRepository").orNull?.let { url -> maven(url) { content { includeGroup("ai.graine") } } }
+        // The Android SDK it builds on, whose newer versions may be here only. Another address: -Pgraine.extraRepository=<url>.
+        maven(providers.gradleProperty("graine.extraRepository").getOrElse("https://maven.graine.ai")) { content { includeGroup("ai.graine") } }
     }
 }
 
