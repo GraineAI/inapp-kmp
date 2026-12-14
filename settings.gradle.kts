@@ -8,10 +8,15 @@ pluginManagement {
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
+        // The Android SDK it builds on, and the WebRTC engine of its calls. Another address: -Pgraine.extraRepository=<url>.
+        maven(providers.gradleProperty("graine.extraRepository").getOrElse("https://maven.graine.ai")) {
+            content {
+                includeGroup("ai.graine")
+                includeGroup("io.github.webrtc-sdk")
+            }
+        }
         google()
         mavenCentral()
-        // The Android SDK it builds on, whose newer versions may be here only. Another address: -Pgraine.extraRepository=<url>.
-        maven(providers.gradleProperty("graine.extraRepository").getOrElse("https://maven.graine.ai")) { content { includeGroup("ai.graine") } }
     }
 }
 

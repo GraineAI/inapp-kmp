@@ -1,3 +1,19 @@
+## 0.15.8
+
+- **On the iPhone Simulator, a call says that calls need a real iPhone** (iOS 0.15.8). Apple's Simulator has no call
+  screen: it ends every call a moment after it starts, and an app that had placed one could close a few seconds later.
+  The SDK now asks the Simulator for none. `Graine.calls.startCall(...)` returns the call's id, as on an iPhone, and the
+  call ends at once: `Graine.calls.outcomes` has it as `FAILED`, with "Calls need a real iPhone: the iOS Simulator has no
+  call screen and ends every call as it starts." in `reason`, and `GraineCallScreen()` says "Calls need a real iPhone"
+  for four seconds. The microphone is not asked for, and nothing is sent.
+- **Nothing changes on an iPhone or on Android**, where an emulator takes calls as before. On the iPhone Simulator, chat,
+  the voice bar, the agent's components and booking a call work as before.
+- Builds on the platforms' 0.15.8: link `GraineInApp` and `GraineInAppRTC` 0.15.8 in your iOS app; the Android side
+  builds on `ai.graine:inapp-android` 0.15.8.
+- `inapp-kmp` and `inapp-kmp-compose` 0.15.8 are on Graine's own Maven repository,
+  [maven.graine.ai](https://maven.graine.ai): your build needs the lines the
+  [guide](https://www.graine.ai/docs/in-app/maven#add-it-to-your-build) shows. Nothing to change in your code.
+
 ## 0.15.7
 
 - **A user who signs out is signed out on the phone, even after the app restarts** (iOS and Android 0.15.7): the next
