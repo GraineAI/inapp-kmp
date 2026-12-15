@@ -1,3 +1,23 @@
+## 0.15.9
+
+- **A call tapped the moment your app opens is the signed-in user's**, on the iPhone and on Android. The agent's settings
+  load as the app opens, and they say which of the traits you give `Graine.identify(...)` names the user. A call placed
+  before they were there started without the user: Call History said that the app sent no user ID, and the agent did not
+  remember them. The call still starts at once, on the settings the phone kept from the last launch, and it now carries
+  the user, their memory choice, their identity token and the agent's default variables.
+- **A call tapped in the first seconds after your app opens connects sooner.** What a call needs to reach the agent is
+  now asked for as soon as your app says who the user is, instead of once the agent's settings have loaded. If the
+  network loses that request, the SDK asks again after a second and a half.
+- **A call that Graine rings starts the moment it is answered, as before.** When the ring woke a closed app, the call now
+  carries all of that too.
+- **On Android, the first launch after this update** still has what the earlier version kept, which does not say who the
+  user is. A call tapped before the settings are there gives them a second at most to arrive, then starts as it did.
+- Call `Graine.identify(...)` as soon as your app knows who is signed in. Nothing else to change.
+- Builds on the platforms' 0.15.9: link `GraineInApp` and `GraineInAppRTC` 0.15.9 in your iOS app; the Android side
+  builds on `ai.graine:inapp-android` 0.15.9. Update `inapp-kmp` and `inapp-kmp-compose` together. They are on Graine's
+  own Maven repository, [maven.graine.ai](https://maven.graine.ai): your build needs the lines the
+  [guide](https://www.graine.ai/docs/in-app/maven#add-it-to-your-build) shows.
+
 ## 0.15.8
 
 - **On the iPhone Simulator, a call says that calls need a real iPhone** (iOS 0.15.8). Apple's Simulator has no call

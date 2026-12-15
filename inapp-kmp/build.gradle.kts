@@ -80,8 +80,13 @@ kotlin {
             // An iOS test binary links the iOS SDK it calls: a static build of sdk/ios for the
             // simulator, whose linker options scripts/ios-test-library.sh prints.
             providers.gradleProperty("graine.iosTestLinkerOpts").orNull?.let { opts ->
+                val options = opts.split(' ').filter { it.isNotBlank() }
+                // The library itself is an input, not only the options that name it: built again at the same path, it
+                // was taken for up to date, and the tests ran on the iOS SDK of the build before.
+                val libraries = options.filter { it.startsWith("-L") }.map { file(it.removePrefix("-L")).resolve("libGraineInApp.a") }
                 target.binaries.withType<org.jetbrains.kotlin.gradle.plugin.mpp.TestExecutable>().configureEach {
-                    linkerOpts(opts.split(' ').filter { it.isNotBlank() })
+                    linkerOpts(options)
+                    linkTaskProvider.configure { inputs.files(libraries.filter { it.isFile }) }
                 }
             }
         }
