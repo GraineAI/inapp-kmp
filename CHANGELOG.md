@@ -1,3 +1,18 @@
+## 0.15.10
+
+- **On Android, "Couldn't load · tap to retry" works when your app was opened with no network.** The voice bar cannot load
+  its agent then. Once the network was back, the tap did nothing: the bar stayed on "Still connecting…" until the app was
+  started again. The tap now loads the agent, and the call the user asked for starts. On the iPhone it already did.
+- **The same for a Talk button of your own**, on the iPhone and on Android. `Graine.voice.start()` after a failed load
+  loads the agent again, and the call starts as soon as it is ready. Before, it waited for a page that never came.
+- **On Android, `GraineVoiceInfo.status` is `FAILED` while the agent could not load, and `error` says why**, as on the
+  iPhone: "The assistant could not load. Check your connection and try again." Before, the status stayed `IDLE`, and
+  `RECONNECTING` after a tap on Talk.
+- Nothing to change in your app. Builds on the platforms' 0.15.10: link `GraineInApp` and `GraineInAppRTC` 0.15.10 in your
+  iOS app; the Android side builds on `ai.graine:inapp-android` 0.15.10. Update `inapp-kmp` and `inapp-kmp-compose`
+  together. They are on Graine's own Maven repository, [maven.graine.ai](https://maven.graine.ai): your build needs the
+  lines the [guide](https://www.graine.ai/docs/in-app/maven#add-it-to-your-build) shows.
+
 ## 0.15.9
 
 - **A call tapped the moment your app opens is the signed-in user's**, on the iPhone and on Android. The agent's settings

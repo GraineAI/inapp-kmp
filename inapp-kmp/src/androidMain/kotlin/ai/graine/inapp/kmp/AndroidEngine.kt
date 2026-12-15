@@ -2,6 +2,7 @@ package ai.graine.inapp.kmp
 
 import ai.graine.inapp.ActionResult
 import ai.graine.inapp.ConnectStage
+import ai.graine.inapp.Connectivity
 import ai.graine.inapp.FrictionSignal
 import ai.graine.inapp.GraineCall
 import ai.graine.inapp.GraineCallListener
@@ -465,8 +466,13 @@ internal class AndroidEngine(
         val connected = port.voiceConnected
         val connecting = port.voiceConnecting
         if (connected || connecting) voiceEnded = false
-        // A setting someone must fix, else a start nothing could carry: the bar's "Unavailable" and "Couldn't connect".
-        val error = port.voiceError?.takeIf { it.isNotBlank() } ?: if (port.voiceCallFailed) CALL_FAILED else null
+        // A setting someone must fix, else an agent that could not load, else a start nothing could carry: the
+        // bar's "Unavailable", "Couldn't load" and "Couldn't connect".
+        val error = port.voiceError?.takeIf { it.isNotBlank() } ?: when {
+            port.voiceLoadFailed -> LOAD_FAILED
+            port.voiceCallFailed -> CALL_FAILED
+            else -> null
+        }
         val captions = port.voiceCaptions.map { GraineCaption(AndroidMapping.role(it.role), it.text, it.live) }
         val status = VoiceInference.status(connected, connecting, port.voiceMuted, error != null, voiceEnded, port.voicePhase, captions)
         sink.voice(
@@ -490,6 +496,9 @@ internal class AndroidEngine(
     private companion object {
         /** The voice bar's call could not be connected on either transport: the sentence its FAILED word carries. */
         const val CALL_FAILED = "The call could not be connected."
+
+        /** The agent could not load, so no call can start yet: the iPhone's words for it. */
+        const val LOAD_FAILED = "The assistant could not load. Check your connection and try again."
     }
 
     private val listener = object : GraineListener {
@@ -499,6 +508,8 @@ internal class AndroidEngine(
         }
 
         override fun onCallState(connected: Boolean, connecting: Boolean) = publishVoice()
+
+        override fun onConnectivity(state: Connectivity, attempt: Int, reason: String?) = publishVoice()
 
         override fun onCaption(role: Role, text: String, live: Boolean) {
             sink.event(GraineEvent.Caption(AndroidMapping.role(role), text, live))

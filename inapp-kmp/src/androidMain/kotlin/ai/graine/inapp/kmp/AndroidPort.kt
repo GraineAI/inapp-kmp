@@ -1,6 +1,7 @@
 package ai.graine.inapp.kmp
 
 import ai.graine.inapp.ActionResult
+import ai.graine.inapp.Connectivity
 import ai.graine.inapp.GraineAppVerdictCallback
 import ai.graine.inapp.GraineCall
 import ai.graine.inapp.GraineCallListener
@@ -208,6 +209,8 @@ internal interface AndroidPort {
     val voicePhase: String
     /** A setting someone must fix before calls work (GraineVoice.error). */
     val voiceError: String?
+    /** The agent could not load (GraineVoice.connectivity is FAILED): the bar's "Couldn't load". */
+    val voiceLoadFailed: Boolean
     /** The last start could not be connected at all (GraineVoice.callFailed). */
     val voiceCallFailed: Boolean
     /** What the call runs on, as its wire word — "rtc" or "ws" (GraineVoice.transport); null before any call. */
@@ -365,6 +368,7 @@ internal class RealAndroidPort(private val g: GraineInApp) : AndroidPort {
     override val voiceCaptions: List<NativeCaption> get() = g.voice.captions
     override val voicePhase: String get() = g.voice.phase.name
     override val voiceError: String? get() = g.voice.error
+    override val voiceLoadFailed: Boolean get() = g.voice.connectivity == Connectivity.FAILED
     override val voiceCallFailed: Boolean get() = g.voice.callFailed
     override val voiceTransport: String? get() = g.voice.transport?.wire
     override val voiceTransportFallbackReason: String? get() = g.voice.transportFallbackReason

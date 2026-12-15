@@ -1,6 +1,7 @@
 package ai.graine.inapp.kmp
 
 import ai.graine.inapp.ActionResult
+import ai.graine.inapp.Connectivity
 import ai.graine.inapp.FrictionSignal
 import ai.graine.inapp.GraineAppVerdictCallback
 import ai.graine.inapp.GraineDebugTokenMode as NativeDebugTokenMode
@@ -275,6 +276,7 @@ class AndroidEngineTest {
         override var voiceCaptions: List<NativeCaption> = emptyList()
         override var voicePhase = "IDLE"
         override var voiceError: String? = null
+        override var voiceLoadFailed = false
         override var voiceCallFailed = false
         override var voiceTransport: String? = null
         override var voiceTransportFallbackReason: String? = null
@@ -1294,6 +1296,22 @@ class AndroidEngineTest {
         port.voiceConnecting = false; port.voicePhase = "IDLE"
         l.onCallState(false, false)
         assertEquals(GraineVoiceStatus.IDLE, heard.voice!!.status)
+    }
+
+    /** The app was opened with no network: a bar of the app's own hears it as it happens, in the iPhone's words. */
+    @Test
+    fun anAgentThatCouldNotLoadIsAFailureWithItsReason() {
+        start()
+        val l = port.listeners.single()
+        port.voiceLoadFailed = true; port.voicePhase = "RECONNECTING"
+        l.onConnectivity(Connectivity.FAILED, 0, "session")
+        assertEquals(GraineVoiceStatus.FAILED, heard.voice!!.status)
+        assertEquals("The assistant could not load. Check your connection and try again.", heard.voice!!.error)
+        // A tap on Talk starts the load over.
+        port.voiceLoadFailed = false; port.voiceConnecting = true; port.voicePhase = "CONNECTING"
+        l.onConnectivity(Connectivity.LOADING, 0, null)
+        assertEquals(GraineVoiceStatus.CONNECTING, heard.voice!!.status)
+        assertNull(heard.voice!!.error)
     }
 
     @Test

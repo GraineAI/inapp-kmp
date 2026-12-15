@@ -718,9 +718,11 @@ data class GraineVoiceInfo(
     val status: GraineVoiceStatus = GraineVoiceStatus.IDLE,
     /**
      * Why the call could not work, as a sentence, while [status] is FAILED —
-     * a setting someone must fix ("This agent is not set up for calls."), or
-     * "The call could not be connected." when nothing could carry it (then
-     * [GraineVoice.start] tries again); null otherwise. New in 0.14.0.
+     * a setting someone must fix ("This agent is not set up for calls."), "The
+     * assistant could not load. …" when the app was opened with no network, or
+     * "The call could not be connected." when nothing could carry it (after
+     * these two, [GraineVoice.start] tries again); null otherwise. New in
+     * 0.14.0.
      */
     val error: String? = null,
     /**
@@ -754,8 +756,9 @@ data class GraineVoiceInfo(
 
 /**
  * WHERE THE VOICE BAR'S CALL IS, in one word — what the SDK's bar says, first
- * match wins: FAILED ("Unavailable", or "Couldn't connect · tap to retry":
- * [GraineVoiceInfo.error] says why), RECONNECTING, CONNECTING, MUTED,
+ * match wins: FAILED ("Unavailable", "Couldn't load · tap to retry" or
+ * "Couldn't connect · tap to retry": [GraineVoiceInfo.error] says why),
+ * RECONNECTING, CONNECTING, MUTED,
  * THINKING (the user finished a sentence and the agent has not answered yet),
  * SPEAKING, LISTENING, then ENDED (a call ended and no other has started) or
  * IDLE.
@@ -798,7 +801,10 @@ enum class GraineVoiceStatus(
 class GraineVoice internal constructor(private val agent: GraineAgent) {
     val state: StateFlow<GraineVoiceInfo> = agent.voiceInfo.asStateFlow()
 
-    /** Place the call. Mounts the engine first if nothing has (on Android, in the activity in front). */
+    /**
+     * Place the call. Mounts the engine first if nothing has (on Android, in the activity in front), and starts its
+     * loading over when that had failed: the app was opened with no network.
+     */
     fun start() = agent.engine().voiceStart()
 
     /** Hang up. */
