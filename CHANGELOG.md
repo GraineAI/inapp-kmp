@@ -1,3 +1,20 @@
+## 0.15.11
+
+- **On Android, a chat opened during a call connects when the call is over.** One conversation runs at a time, so a chat
+  waits while a phone-style call is on. One that your app opened during the call, or as the call ended, stayed at
+  `GraineChatStatus.IDLE` afterwards, with no welcome. It now connects by itself once the call is over, and the agent's
+  welcome follows. On the iPhone it already did.
+- **On Android, an agent you add after your app's first screen keeps its chat.** When `Graine.configure` ran for an agent
+  with a screen already open, the next change of screen counted as your app going to the background, and that agent's chat
+  was closed. We still recommend configuring every agent at launch, on Android in `Application.onCreate`.
+- **With `debug = true`, the log says what each chat is doing**, on the iPhone (the Xcode console) and on Android (logcat,
+  the tag `Graine`): `chat "support": waiting for the call to end; it connects then`, `connected`, `the agent's first
+  message arrived`, and the reason when a chat closes. What the user and the agent say is not in these lines.
+- Nothing to change in your app. Builds on the platforms' 0.15.11: link `GraineInApp` and `GraineInAppRTC` 0.15.11 in your
+  iOS app; the Android side builds on `ai.graine:inapp-android` 0.15.11. Update `inapp-kmp` and `inapp-kmp-compose`
+  together. They are on Graine's own Maven repository, [maven.graine.ai](https://maven.graine.ai): your build needs the
+  lines the [guide](https://www.graine.ai/docs/in-app/maven#add-it-to-your-build) shows.
+
 ## 0.15.10
 
 - **On Android, "Couldn't load · tap to retry" works when your app was opened with no network.** The voice bar cannot load
