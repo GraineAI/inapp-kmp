@@ -45,8 +45,10 @@ import ai.graine.inapp.SessionConfig
 import ai.graine.inapp.SessionIdentity
 import ai.graine.inapp.Transport
 import android.app.Activity
-import kotlinx.datetime.Instant
+import kotlin.time.Instant
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.LocalTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import org.json.JSONObject
@@ -1367,6 +1369,26 @@ class AndroidEngineTest {
         assertEquals(LocalDate(2026, 10, 22), asked.date)
         assertEquals(12, asked.hour)
         assertTrue("not a day", engine.bookingSlots("tomorrow").isEmpty())
+        assertTrue("a day that does not exist", engine.bookingSlots("2026-02-30").isEmpty())
+    }
+
+    @Test
+    fun aDaysSlotsAreAskedAtItsNoonInEveryPhonesZone() {
+        start()
+        val phones = java.util.TimeZone.getDefault()
+        try {
+            // Half-hour zones, both ends of the world, and days a clock changes (New York 8 March and 1 November 2026).
+            for (id in listOf("Asia/Kolkata", "America/New_York", "Pacific/Kiritimati", "Pacific/Pago_Pago", "Europe/London", "Asia/Kathmandu", "UTC")) {
+                java.util.TimeZone.setDefault(java.util.TimeZone.getTimeZone(id))
+                for (day in listOf(LocalDate(2026, 3, 8), LocalDate(2026, 3, 29), LocalDate(2026, 11, 1), LocalDate(2026, 12, 31), LocalDate(2028, 2, 29))) {
+                    engine.bookingSlots(day.toString())
+                    val asked = Instant.fromEpochMilliseconds(port.slotsAskedFor!!.time).toLocalDateTime(TimeZone.of(id))
+                    assertEquals("$day in $id", LocalDateTime(day, LocalTime(12, 0)), asked)
+                }
+            }
+        } finally {
+            java.util.TimeZone.setDefault(phones)
+        }
     }
 
     /**

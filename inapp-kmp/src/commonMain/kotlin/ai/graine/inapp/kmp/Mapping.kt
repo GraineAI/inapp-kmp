@@ -1,6 +1,6 @@
 package ai.graine.inapp.kmp
 
-import kotlinx.datetime.Instant
+import kotlin.time.Instant
 
 /*
  * HOW WHAT A PLATFORM SDK REPORTS BECOMES THE SHARED TYPES — the rules both

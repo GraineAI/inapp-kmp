@@ -4,9 +4,7 @@ import ai.graine.inapp.kmp.objc.GraineObjC
 import ai.graine.inapp.kmp.objc.GraineObjCQuickReply
 import ai.graine.inapp.kmp.objc.GraineObjCRegistration
 import ai.graine.inapp.kmp.objc.GraineObjCScheduledCall
-import kotlinx.datetime.Instant
-import kotlinx.datetime.toKotlinInstant
-import kotlinx.datetime.toNSDate
+import kotlin.time.Instant
 import platform.Foundation.NSError
 import platform.Foundation.NSLog
 import platform.Foundation.NSNumber
@@ -171,7 +169,7 @@ internal class IosEngine(private val facade: GraineObjC) : GraineEngine {
     // ── scheduled calls ───────────────────────────────────────────────────
 
     override fun scheduleCall(at: Instant, reason: String?, done: (Result<GraineScheduledCall>) -> Unit) =
-        facade.scheduleCallJSONAt(at.toNSDate(), reason) { json, error ->
+        facade.scheduleCallJSONAt(at.asNSDate(), reason) { json, error ->
             val call = if (error == null) Bridge.scheduledCall(json) else null
             when {
                 error != null -> done(Result.failure(failure(error)))
@@ -524,7 +522,7 @@ internal class IosEngine(private val facade: GraineObjC) : GraineEngine {
         /** A call the facade hands over as its object, in the shared type. */
         internal fun scheduled(c: GraineObjCScheduledCall): GraineScheduledCall = GraineScheduledCall(
             id = c.identifier,
-            at = c.at?.toKotlinInstant(),
+            at = c.at?.asInstant(),
             status = GraineCallStatus.from(c.status),
             source = GraineCallSource.from(c.source),
             reason = c.reason,

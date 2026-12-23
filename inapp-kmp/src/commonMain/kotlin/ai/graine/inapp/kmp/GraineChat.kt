@@ -2,7 +2,7 @@ package ai.graine.inapp.kmp
 
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.datetime.Instant
+import kotlin.time.Instant
 
 /** Where one of the user's messages is. */
 enum class GraineDelivery {

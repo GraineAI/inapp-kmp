@@ -1,12 +1,9 @@
 package ai.graine.inapp.kmp
 
-import kotlinx.datetime.Clock
-import kotlinx.datetime.DateTimeUnit
-import kotlinx.datetime.Instant
+import kotlin.time.Clock
+import kotlin.time.Instant
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
-import kotlinx.datetime.minus
-import kotlinx.datetime.toLocalDateTime
 
 /** Which day a separator names. */
 enum class GraineChatDay { TODAY, YESTERDAY, DATE }
@@ -90,16 +87,17 @@ object GraineChatRows {
         now: Instant = Clock.System.now(),
         zone: TimeZone = TimeZone.currentSystemDefault(),
     ): List<GraineChatRow> {
-        val today = now.toLocalDateTime(zone).date
-        val yesterday = today.minus(1, DateTimeUnit.DAY)
+        val days = ZoneDays(zone)
+        val today = days.dayOf(now)
+        val yesterday = today.before
         val marks = newConversationBefore.toHashSet()
         val rows = ArrayList<GraineChatRow>()
-        var lastDay: LocalDate? = null
+        var lastDay: CivilDay? = null
         var openCall = -1
-        var callDay: LocalDate? = null
+        var callDay: CivilDay? = null
         var drawn = false
         turns.forEachIndexed { index, turn ->
-            val day = turn.at.toLocalDateTime(zone).date
+            val day = days.dayOf(turn.at)
             val voice = turn.channel == GraineChatChannel.VOICE
             val fresh = drawn && turn.id in marks
             // One call, one row — until the day turns, or a new conversation begins: a separator never sits inside a row.
@@ -114,7 +112,7 @@ object GraineChatRows {
                     yesterday -> GraineChatDay.YESTERDAY
                     else -> GraineChatDay.DATE
                 }
-                rows += GraineChatRow.Day(kind, day, turn.at)
+                rows += GraineChatRow.Day(kind, day.toLocalDate(), turn.at)
             }
             lastDay = day
             if (fresh) rows += GraineChatRow.NewConversation(turn.id, index)
@@ -138,9 +136,9 @@ object GraineChatRows {
             GraineChatDay.TODAY -> "Today"
             GraineChatDay.YESTERDAY -> "Yesterday"
             GraineChatDay.DATE -> {
-                val d = row.date
-                val year = if (d.year == now.toLocalDateTime(zone).year) "" else " ${d.year}"
-                "${weekdays[d.dayOfWeek.ordinal]} ${d.dayOfMonth} ${months[d.monthNumber - 1]}$year"
+                val d = CivilDay.of(row.date)
+                val year = if (d.year == ZoneDays(zone).dayOf(now).year) "" else " ${d.year}"
+                "${weekdays[d.weekday]} ${d.day} ${months[d.month - 1]}$year"
             }
         }
 

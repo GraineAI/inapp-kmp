@@ -1,3 +1,23 @@
+## 0.15.13
+
+- **An app on kotlinx-datetime 0.7 or newer runs with the SDK.** From 0.7 on, that library has no time type of its own:
+  its `Instant` is Kotlin's, `kotlin.time.Instant`. The SDK used the type from 0.6, so an app that had moved on compiled,
+  and stopped where it gave the SDK a time or took one from it, `Graine.schedulingRules.earliest()` for example: with
+  `NoSuchMethodError` or `NoClassDefFoundError: kotlinx/datetime/Instant` on Android, and `IrLinkageError` on the iPhone.
+  Every time in the SDK is now `kotlin.time.Instant`.
+- **The SDK depends on less of that library.** It uses a `LocalDate` and a `TimeZone`, and calls none of its functions. An
+  app with the SDK is also built and run on the newest Kotlin, kotlinx-datetime, kotlinx-coroutines and Compose
+  Multiplatform before a version goes out (`version-check/run.sh`).
+- **What to change in your app:**
+  - On kotlinx-datetime 0.7 or newer, or when your code handles none of the SDK's times: nothing.
+  - On kotlinx-datetime 0.6: you can stay on it. Convert a time where it goes to the SDK or comes from it; [the guide has
+    the two functions](https://www.graine.ai/docs/in-app/kotlin-multiplatform#times).
+  - On a Kotlin older than 2.3: `kotlin.time.Instant` asks for an opt-in, [one line in
+    Gradle](https://www.graine.ai/docs/in-app/kotlin-multiplatform#times).
+- Builds on the platforms' 0.15.13: link `GraineInApp` and `GraineInAppRTC` 0.15.13 in your iOS app; the Android side
+  builds on `ai.graine:inapp-android` 0.15.13. Update `inapp-kmp` and `inapp-kmp-compose` together. They are on Graine's own Maven repository, [maven.graine.ai](https://maven.graine.ai): your build needs the lines the
+  [guide](https://www.graine.ai/docs/in-app/maven#add-it-to-your-build) shows.
+
 ## 0.15.12
 
 - **A chat opened well after your app no longer waits on a dropped connection**, on Android and on the iPhone. A phone

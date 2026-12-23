@@ -1,6 +1,6 @@
 package ai.graine.inapp.kmp
 
-import kotlinx.datetime.Instant
+import kotlin.time.Instant
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 

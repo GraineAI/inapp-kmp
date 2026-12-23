@@ -7,13 +7,22 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
+import platform.Foundation.NSDate
 import platform.Foundation.NSRecursiveLock
 import platform.Foundation.NSString
+import platform.Foundation.NSTimeZone
 import platform.Foundation.create
+import platform.Foundation.dateWithTimeIntervalSince1970
+import platform.Foundation.localTimeZone
 import platform.Foundation.precomposedStringWithCanonicalMapping
+import platform.Foundation.timeIntervalSince1970
+import platform.Foundation.timeZoneWithName
 import platform.UIKit.UIView
 import platform.UIKit.UIViewController
+import kotlin.math.floor
 import kotlin.math.pow
+import kotlin.math.round
+import kotlin.time.Instant
 
 internal actual fun createPlatformEngine(config: GraineConfig, name: String): GraineEngine {
     val variables = Bridge.json(config.variables.takeIf { it.isNotEmpty() })
@@ -83,6 +92,22 @@ internal actual fun platformPow(x: Double, y: Double): Double = x.pow(y)
 
 @OptIn(BetaInteropApi::class)
 internal actual fun composed(text: String): String = NSString.create(string = text).precomposedStringWithCanonicalMapping
+
+/** iOS's own time zones; a name it does not know is the phone's own zone. */
+internal actual fun zoneOffsets(zoneId: String): (Long) -> Int {
+    val zone = NSTimeZone.timeZoneWithName(zoneId) ?: NSTimeZone.localTimeZone
+    return { seconds -> zone.secondsFromGMTForDate(NSDate.dateWithTimeIntervalSince1970(seconds.toDouble())).toInt() }
+}
+
+/** A time as Foundation keeps it. */
+internal fun Instant.asNSDate(): NSDate = NSDate.dateWithTimeIntervalSince1970(epochSeconds + nanosecondsOfSecond / 1.0e9)
+
+/** And back, to the microsecond: a Double of seconds holds no finer, so a time an app booked is the time it reads. */
+internal fun NSDate.asInstant(): Instant {
+    val seconds = timeIntervalSince1970
+    val whole = floor(seconds)
+    return Instant.fromEpochSeconds(whole.toLong(), round((seconds - whole) * 1.0e6).toLong() * 1_000)
+}
 
 /** iOS rings through PushKit: the SDK registers the VoIP token itself (`Graine.calls.enableVoIPPushes()`), so there is nothing to hand over. */
 internal actual object PlatformPush {

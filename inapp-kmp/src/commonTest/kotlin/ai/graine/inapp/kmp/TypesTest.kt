@@ -1,6 +1,6 @@
 package ai.graine.inapp.kmp
 
-import kotlinx.datetime.Instant
+import kotlin.time.Instant
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -167,5 +167,16 @@ class TypesTest {
         assertNull(Json.obj(null))
         assertNull(Json.array("{}"))
         assertEquals("\uD83D\uDE00", Json.read("\"\\ud83d\\ude00\""))
+    }
+
+    /** kotlinx-datetime 0.7 and newer has no Instant of its own: an app's times are Kotlin's, so ours are too, or an app that compiles stops at the call. */
+    @Test
+    fun anAppsTimesAreKotlinsOwn() {
+        val now: kotlin.time.Instant = kotlin.time.Instant.fromEpochSeconds(1_800_000_000)
+        val rules = GraineSchedulingRules(minLeadMinutes = 5, maxDaysAhead = 1)
+        val soonest: kotlin.time.Instant = rules.earliest(now)
+        val last: kotlin.time.Instant = rules.latest(now)
+        assertEquals(now.epochSeconds + 300, soonest.epochSeconds)
+        assertEquals(now.epochSeconds + 86_400, last.epochSeconds)
     }
 }

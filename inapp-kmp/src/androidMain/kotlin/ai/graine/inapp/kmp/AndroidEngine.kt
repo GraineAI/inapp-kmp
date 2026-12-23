@@ -14,14 +14,10 @@ import ai.graine.inapp.Role
 import ai.graine.inapp.SessionConfig
 import ai.graine.inapp.Transport
 import android.app.Activity
-import kotlinx.datetime.Instant
-import kotlinx.datetime.LocalDate
-import kotlinx.datetime.LocalDateTime
-import kotlinx.datetime.LocalTime
-import kotlinx.datetime.TimeZone
-import kotlinx.datetime.toInstant
+import kotlin.time.Instant
 import org.json.JSONObject
 import java.util.Date
+import java.util.GregorianCalendar
 
 /**
  * THE SHARED API ON ANDROID — one agent's calls delegated to the Android SDK
@@ -177,9 +173,9 @@ internal class AndroidEngine(
 
     /** The Android SDK's own slots for the day, asked at noon of it in the phone's zone (its sheet's zone too). */
     override fun bookingSlots(isoDay: String): List<Instant> {
-        val day = runCatching { LocalDate.parse(isoDay) }.getOrNull() ?: return emptyList()
-        val noon = LocalDateTime(day, LocalTime(12, 0)).toInstant(TimeZone.currentSystemDefault())
-        return port.bookingSlots(Date(noon.toEpochMilliseconds())).map { Instant.fromEpochMilliseconds(it.time) }
+        val day = CivilDay.parse(isoDay) ?: return emptyList()
+        val noon = GregorianCalendar(day.year, day.month - 1, day.day, 12, 0).time
+        return port.bookingSlots(noon).map { Instant.fromEpochMilliseconds(it.time) }
     }
 
     /** The Android SDK's booking sheet, over the activity in front; none in front, nothing to show it over: null. */

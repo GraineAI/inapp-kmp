@@ -1,6 +1,6 @@
 package ai.graine.inapp.kmp
 
-import kotlinx.datetime.Instant
+import kotlin.time.Instant
 
 /*
  * PAST SESSIONS (0.14.3; the contract's PUBLIC-STATE.md "Past sessions", the

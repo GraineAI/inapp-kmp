@@ -33,8 +33,8 @@ kotlin {
     iosArm64(); iosSimulatorArm64(); iosX64()
     sourceSets {
         commonMain.dependencies {
-            implementation("ai.graine:inapp-kmp:0.15.12")
-            implementation("ai.graine:inapp-kmp-compose:0.15.12")   // the chat, call screen and voice bar for Compose Multiplatform
+            implementation("ai.graine:inapp-kmp:0.15.13")
+            implementation("ai.graine:inapp-kmp-compose:0.15.13")   // the chat, call screen and voice bar for Compose Multiplatform
         }
     }
 }
@@ -57,8 +57,12 @@ curl -fsS --create-dirs -o gradle/verification-metadata.xml https://www.graine.a
 Commit both files. From then on, a build stops at any file of the SDK that Graine did not sign ([what it
 checks](https://www.graine.ai/docs/in-app/maven#let-gradle-check-every-file)).
 
-Kotlin 2.1.20 or newer. The library depends on kotlinx-coroutines and
-kotlinx-datetime only (Compose for the `-compose` artifact). In the dashboard,
+Kotlin 2.1.20 or newer, and kotlinx-datetime 0.6 or newer. The library depends on
+kotlinx-coroutines and kotlinx-datetime only (Compose for the `-compose` artifact).
+Its times are Kotlin's own, `kotlin.time.Instant` (from 0.15.13): on a Kotlin older
+than 2.3 your code opts in to `kotlin.time.ExperimentalTime` where it uses one, and
+beside kotlinx-datetime 0.6, whose `Instant` is another type, it converts them
+([both, in the guide](https://www.graine.ai/docs/in-app/kotlin-multiplatform#times)). In the dashboard,
 add `app://` to the agent's **Allowed domains** (Embed & Widgets) — without it
 every request is refused.
 
@@ -106,17 +110,17 @@ iOS 15 and up. The iOS side calls Graine's iOS SDK (`GraineInApp`), which your
 app links — so it is never in your app twice:
 
 - **Swift Package Manager**: in Xcode, *File → Add Package Dependencies…*,
-  `https://github.com/GraineAI/inapp-ios`, from `0.15.12`, added to the app
+  `https://github.com/GraineAI/inapp-ios`, from `0.15.13`, added to the app
   target. Build your shared framework as a static framework
   (`binaries.framework { isStatic = true }`, the Compose Multiplatform
   default); the app's link resolves it against the package.
 - **CocoaPods**: in the app's `Podfile`,
-  `pod 'GraineInApp', :git => 'https://github.com/GraineAI/inapp-ios.git', :tag => '0.15.12'`.
+  `pod 'GraineInApp', :git => 'https://github.com/GraineAI/inapp-ios.git', :tag => '0.15.13'`.
   Name the repository and the tag: the CocoaPods registry takes no new versions,
   and the newest `GraineInApp` there is too old for this library. With Kotlin's
   CocoaPods plugin and a dynamic framework, declare it in the shared module too, and
   keep the `Podfile` line:
-  `pod("GraineInApp") { source = git("https://github.com/GraineAI/inapp-ios.git") { tag = "0.15.12" }; linkOnly = true }`.
+  `pod("GraineInApp") { source = git("https://github.com/GraineAI/inapp-ios.git") { tag = "0.15.13" }; linkOnly = true }`.
 
 If the iOS app's link fails with `Undefined symbol '_OBJC_CLASS_$_GraineObjC'` (or another
 `GraineObjC…` class), the app target does not link `GraineInApp`, or links an older one: add the
@@ -146,8 +150,8 @@ builds on beside it as `android`, at the version its `gradle.properties` names
 (`GRAINE_ANDROID_VERSION`). From your project's root:
 
 ```bash
-git clone --branch 0.15.12 https://github.com/GraineAI/inapp-kmp ../graine-sdk/kmp
-git clone --branch 0.15.12 https://github.com/GraineAI/inapp-android ../graine-sdk/android
+git clone --branch 0.15.13 https://github.com/GraineAI/inapp-kmp ../graine-sdk/kmp
+git clone --branch 0.15.13 https://github.com/GraineAI/inapp-android ../graine-sdk/android
 ```
 
 then include the build in your app's `settings.gradle.kts`, in place of the
@@ -168,6 +172,12 @@ declares: use the versions this repository's `build.gradle.kts` names (Kotlin
 on JDK 17 or newer, with `ANDROID_HOME` set to the Android SDK — the included
 builds do not read your app's `local.properties`. The iOS app links GraineInApp
 as above.
+
+`version-check/run.sh` builds a small app with the library on the versions it is
+built with and on the newest ones published, runs it on the JVM and on the iPhone
+simulator, and looks up everything the library calls in the libraries that app
+runs with. Name your own app's versions to try those:
+`version-check/run.sh "" "kotlin=2.3.21 datetime=0.8.0"`.
 
 ## Start
 
@@ -680,7 +690,7 @@ in shared code changes — the ring, the call screen and the outcomes stay the s
 - **iOS** — the `GraineInAppRTC` package (`https://github.com/GraineAI/inapp-ios-rtc`),
   at the same version as `GraineInApp`, its library added to the app target
   beside `GraineInApp`; or, with CocoaPods,
-  `pod 'GraineInAppRTC', :git => 'https://github.com/GraineAI/inapp-ios-rtc.git', :tag => '0.15.12'`
+  `pod 'GraineInAppRTC', :git => 'https://github.com/GraineAI/inapp-ios-rtc.git', :tag => '0.15.13'`
   beside the `GraineInApp` line. The calls find it by themselves. Add
   `NSCameraUsageDescription` to `Info.plist`: WebRTC contains camera code, and App
   Store processing refuses a build that has it without the entry (ITMS-90683).
@@ -737,7 +747,7 @@ val status: GraineCallStatus = Graine.cancelScheduledCall(call.id)   // Cancelle
 `scheduleCall` checks the agent's rules before anything is sent —
 `scheduling_off`, `too_soon`, `too_far` — and then the server's
 (`outside_window`, `too_many_pending`, …). A `GraineScheduledCall` has `at`
-(an `Instant`), `status` (`Scheduled`, `Ringing`, `Answered`, `Completed`,
+(a `kotlin.time.Instant`), `status` (`Scheduled`, `Ringing`, `Answered`, `Completed`,
 `Declined`, `Missed`, `Failed`, `Cancelled`, `Expired`, `NoDevice`, or
 `Unknown(raw)`), `source` (`Agent`, `App`, `Dashboard`, `Api`), `reason`,
 `isUpcoming` and `canCancel`.
@@ -1151,8 +1161,8 @@ On a Mac with Xcode, JDK 17 and `ANDROID_HOME` set, with the Android and iOS
 SDKs of the same version cloned beside this folder as `android` and `ios`:
 
 ```bash
-git clone --branch 0.15.12 https://github.com/GraineAI/inapp-android ../android
-git clone --branch 0.15.12 https://github.com/GraineAI/inapp-ios ../ios
+git clone --branch 0.15.13 https://github.com/GraineAI/inapp-android ../android
+git clone --branch 0.15.13 https://github.com/GraineAI/inapp-ios ../ios
 ./gradlew build -x iosX64Test -x iosSimulatorArm64Test   # every target, the JVM tests and lint
 opts=$(scripts/ios-test-library.sh)                       # GraineInApp from ../ios, a static library for the simulator
 ./gradlew :inapp-kmp:iosSimulatorArm64Test -Pgraine.iosTestLinkerOpts="$opts" -Pgraine.simulator=<device>

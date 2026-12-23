@@ -5,6 +5,7 @@ import ai.graine.inapp.GraineInApp
 import android.os.Handler
 import android.os.Looper
 import kotlinx.coroutines.CoroutineDispatcher
+import java.util.TimeZone
 import kotlin.coroutines.CoroutineContext
 
 internal actual fun createPlatformEngine(config: GraineConfig, name: String): GraineEngine {
@@ -37,6 +38,12 @@ internal actual fun platformPow(x: Double, y: Double): Double = StrictMath.pow(x
 
 internal actual fun composed(text: String): String =
     runCatching { java.text.Normalizer.normalize(text, java.text.Normalizer.Form.NFC) }.getOrDefault(text)
+
+/** Android's own time zones. It answers GMT for a name it does not know, without a word: that one is the phone's own zone here. */
+internal actual fun zoneOffsets(zoneId: String): (Long) -> Int {
+    val zone = TimeZone.getTimeZone(zoneId).takeIf { it.id == zoneId } ?: TimeZone.getDefault()
+    return { seconds -> zone.getOffset(seconds * 1_000) / 1_000 }
+}
 
 internal actual object PlatformPush {
     actual fun onNewToken(token: String) {

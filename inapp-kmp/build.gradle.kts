@@ -95,9 +95,13 @@ kotlin {
     sourceSets {
         // The iOS side calls Objective-C (the facade, UIKit) through cinterop.
         matching { it.name.startsWith("ios") }.configureEach { languageSettings.optIn("kotlinx.cinterop.ExperimentalForeignApi") }
+        // Kotlin's own Instant and Clock: in the standard library since 2.1.20, marked stable in 2.3.
+        all { languageSettings.optIn("kotlin.time.ExperimentalTime") }
         commonMain.dependencies {
-            // Flows and Instant are in the public API, so both are API dependencies. Nothing else.
+            // Flows, a LocalDate and a TimeZone are in the public API, so both are API dependencies. Nothing else.
             api("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2")
+            // The lowest version it runs on: an app that has a newer one keeps it, and one that has 0.6 is not moved on.
+            // Only what every version has is called (CivilDay); version-check runs it on the newest.
             api("org.jetbrains.kotlinx:kotlinx-datetime:0.6.2")
         }
         commonTest {
@@ -105,6 +109,8 @@ kotlin {
             dependencies {
                 implementation(kotlin("test"))
                 implementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.2")
+                // As in an app that has moved on: the tests, and the library in them, run on a newer version than it is built with.
+                implementation("org.jetbrains.kotlinx:kotlinx-datetime:0.7.1")
             }
         }
         androidMain.dependencies {

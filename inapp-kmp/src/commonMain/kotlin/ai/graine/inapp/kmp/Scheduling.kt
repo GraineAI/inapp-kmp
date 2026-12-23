@@ -1,6 +1,6 @@
 package ai.graine.inapp.kmp
 
-import kotlinx.datetime.Instant
+import kotlin.time.Instant
 
 /**
  * WHAT THE AGENT'S OWN RULES SAY ABOUT A BOOKING, before anything is sent

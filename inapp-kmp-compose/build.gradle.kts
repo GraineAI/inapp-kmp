@@ -32,6 +32,8 @@ kotlin {
     sourceSets {
         // The iOS side calls Objective-C (the facade, UIKit) through cinterop.
         matching { it.name.startsWith("ios") }.configureEach { languageSettings.optIn("kotlinx.cinterop.ExperimentalForeignApi") }
+        // Kotlin's own Instant and Clock: in the standard library since 2.1.20, marked stable in 2.3.
+        all { languageSettings.optIn("kotlin.time.ExperimentalTime") }
         commonMain.dependencies {
             // The SDK itself, and only the Compose pieces the composables need: they host the
             // platform SDK's own views (AndroidView, UIKitViewController), they draw nothing of their own.

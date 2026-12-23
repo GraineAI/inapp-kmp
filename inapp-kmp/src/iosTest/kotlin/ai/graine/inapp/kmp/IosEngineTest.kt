@@ -1,7 +1,7 @@
 package ai.graine.inapp.kmp
 
 import ai.graine.inapp.kmp.objc.GraineObjC
-import kotlinx.datetime.Clock
+import kotlin.time.Clock
 import platform.Foundation.NSDate
 import platform.Foundation.NSError
 import platform.Foundation.NSLocalizedDescriptionKey

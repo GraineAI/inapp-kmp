@@ -1,7 +1,7 @@
 package ai.graine.inapp.kmp
 
 import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.datetime.Instant
+import kotlin.time.Instant
 
 /*
  * THE ONE SEAM between the shared code and a platform SDK. Each platform

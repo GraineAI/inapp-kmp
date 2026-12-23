@@ -1,6 +1,6 @@
 package ai.graine.inapp.kmp
 
-import kotlinx.datetime.Instant
+import kotlin.time.Instant
 
 /**
  * A platform SDK that records what the shared code asks of it and answers as
