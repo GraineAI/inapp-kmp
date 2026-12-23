@@ -616,7 +616,7 @@ class GraineApiTest {
 
     @Test
     fun theVersionIsTheOneGradlePublishes() {
-        assertEquals("0.15.13", GraineKmpVersion.NAME)
+        assertEquals("0.16.0", GraineKmpVersion.NAME)
     }
 
     @Test

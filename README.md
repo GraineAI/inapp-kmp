@@ -33,8 +33,8 @@ kotlin {
     iosArm64(); iosSimulatorArm64(); iosX64()
     sourceSets {
         commonMain.dependencies {
-            implementation("ai.graine:inapp-kmp:0.15.13")
-            implementation("ai.graine:inapp-kmp-compose:0.15.13")   // the chat, call screen and voice bar for Compose Multiplatform
+            implementation("ai.graine:inapp-kmp:0.16.0")
+            implementation("ai.graine:inapp-kmp-compose:0.16.0")   // the chat, call screen and voice bar for Compose Multiplatform
         }
     }
 }
@@ -110,17 +110,17 @@ iOS 15 and up. The iOS side calls Graine's iOS SDK (`GraineInApp`), which your
 app links — so it is never in your app twice:
 
 - **Swift Package Manager**: in Xcode, *File → Add Package Dependencies…*,
-  `https://github.com/GraineAI/inapp-ios`, from `0.15.13`, added to the app
+  `https://github.com/GraineAI/inapp-ios`, from `0.16.0`, added to the app
   target. Build your shared framework as a static framework
   (`binaries.framework { isStatic = true }`, the Compose Multiplatform
   default); the app's link resolves it against the package.
 - **CocoaPods**: in the app's `Podfile`,
-  `pod 'GraineInApp', :git => 'https://github.com/GraineAI/inapp-ios.git', :tag => '0.15.13'`.
+  `pod 'GraineInApp', :git => 'https://github.com/GraineAI/inapp-ios.git', :tag => '0.16.0'`.
   Name the repository and the tag: the CocoaPods registry takes no new versions,
   and the newest `GraineInApp` there is too old for this library. With Kotlin's
   CocoaPods plugin and a dynamic framework, declare it in the shared module too, and
   keep the `Podfile` line:
-  `pod("GraineInApp") { source = git("https://github.com/GraineAI/inapp-ios.git") { tag = "0.15.13" }; linkOnly = true }`.
+  `pod("GraineInApp") { source = git("https://github.com/GraineAI/inapp-ios.git") { tag = "0.16.0" }; linkOnly = true }`.
 
 If the iOS app's link fails with `Undefined symbol '_OBJC_CLASS_$_GraineObjC'` (or another
 `GraineObjC…` class), the app target does not link `GraineInApp`, or links an older one: add the
@@ -150,8 +150,8 @@ builds on beside it as `android`, at the version its `gradle.properties` names
 (`GRAINE_ANDROID_VERSION`). From your project's root:
 
 ```bash
-git clone --branch 0.15.13 https://github.com/GraineAI/inapp-kmp ../graine-sdk/kmp
-git clone --branch 0.15.13 https://github.com/GraineAI/inapp-android ../graine-sdk/android
+git clone --branch 0.16.0 https://github.com/GraineAI/inapp-kmp ../graine-sdk/kmp
+git clone --branch 0.16.0 https://github.com/GraineAI/inapp-android ../graine-sdk/android
 ```
 
 then include the build in your app's `settings.gradle.kts`, in place of the
@@ -690,7 +690,7 @@ in shared code changes — the ring, the call screen and the outcomes stay the s
 - **iOS** — the `GraineInAppRTC` package (`https://github.com/GraineAI/inapp-ios-rtc`),
   at the same version as `GraineInApp`, its library added to the app target
   beside `GraineInApp`; or, with CocoaPods,
-  `pod 'GraineInAppRTC', :git => 'https://github.com/GraineAI/inapp-ios-rtc.git', :tag => '0.15.13'`
+  `pod 'GraineInAppRTC', :git => 'https://github.com/GraineAI/inapp-ios-rtc.git', :tag => '0.16.0'`
   beside the `GraineInApp` line. The calls find it by themselves. Add
   `NSCameraUsageDescription` to `Info.plist`: WebRTC contains camera code, and App
   Store processing refuses a build that has it without the entry (ITMS-90683).
@@ -1161,8 +1161,8 @@ On a Mac with Xcode, JDK 17 and `ANDROID_HOME` set, with the Android and iOS
 SDKs of the same version cloned beside this folder as `android` and `ios`:
 
 ```bash
-git clone --branch 0.15.13 https://github.com/GraineAI/inapp-android ../android
-git clone --branch 0.15.13 https://github.com/GraineAI/inapp-ios ../ios
+git clone --branch 0.16.0 https://github.com/GraineAI/inapp-android ../android
+git clone --branch 0.16.0 https://github.com/GraineAI/inapp-ios ../ios
 ./gradlew build -x iosX64Test -x iosSimulatorArm64Test   # every target, the JVM tests and lint
 opts=$(scripts/ios-test-library.sh)                       # GraineInApp from ../ios, a static library for the simulator
 ./gradlew :inapp-kmp:iosSimulatorArm64Test -Pgraine.iosTestLinkerOpts="$opts" -Pgraine.simulator=<device>

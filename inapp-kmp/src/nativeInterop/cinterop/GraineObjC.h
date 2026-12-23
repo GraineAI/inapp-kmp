@@ -89,12 +89,26 @@ NS_ASSUME_NONNULL_BEGIN
 - (GraineObjCRegistration *)observe:(void (^)(void))observer;
 @end
 
+// The guide in the app (iOS SDK 0.16.0): marks for what Compose draws, the app's veto, router and own chat.
+@interface GraineObjCGuideMark : NSObject
+- (void)remove;
+- (void)changed;
+@end
+
+@interface GraineObjCGuide : NSObject
++ (GraineObjCGuideMark *)markJSON:(NSString *)json space:(nullable NSObject *)space state:(NSString * (^)(void))state onTap:(void (^ _Nullable)(void))onTap onText:(void (^ _Nullable)(NSString *text))onText onToggle:(void (^ _Nullable)(BOOL on))onToggle onChoose:(void (^ _Nullable)(NSString *option))onChoose scrollIntoView:(void (^ _Nullable)(void))scrollIntoView scrollBy:(void (^ _Nullable)(double distance, void (^done)(double went)))scrollBy;
++ (void)setBeforeAction:(void (^ _Nullable)(NSString *actionJSON, void (^answer)(BOOL allowed)))veto;
++ (void)setRouter:(BOOL (^ _Nullable)(NSString *to))router;
++ (void)setStepAside:(void (^ _Nullable)(void))stepAside;
+@end
+
 @interface GraineObjC : NSObject
 + (NSString *)errorDomain;
 + (GraineObjC *)configureWithBaseUrl:(NSString *)baseUrl publishableKey:(NSString *)publishableKey appVersion:(nullable NSString *)appVersion debug:(BOOL)debug endOnBackground:(BOOL)endOnBackground captureTaps:(BOOL)captureTaps transport:(nullable NSString *)transport variablesJSON:(nullable NSString *)variablesJSON;
 + (nullable GraineObjC *)configureWithBaseUrl:(NSString *)baseUrl publishableKey:(NSString *)publishableKey appVersion:(nullable NSString *)appVersion debug:(BOOL)debug endOnBackground:(BOOL)endOnBackground captureTaps:(BOOL)captureTaps transport:(nullable NSString *)transport variablesJSON:(nullable NSString *)variablesJSON name:(NSString *)name;
 + (nullable GraineObjC *)configureWithBaseUrl:(NSString *)baseUrl publishableKey:(NSString *)publishableKey appVersion:(nullable NSString *)appVersion debug:(BOOL)debug endOnBackground:(BOOL)endOnBackground captureTaps:(BOOL)captureTaps transport:(nullable NSString *)transport variablesJSON:(nullable NSString *)variablesJSON name:(NSString *)name chatSize:(nullable NSString *)chatSize;
 + (nullable GraineObjC *)configureWithBaseUrl:(NSString *)baseUrl publishableKey:(NSString *)publishableKey appVersion:(nullable NSString *)appVersion debug:(BOOL)debug endOnBackground:(BOOL)endOnBackground captureTaps:(BOOL)captureTaps transport:(nullable NSString *)transport variablesJSON:(nullable NSString *)variablesJSON name:(NSString *)name chatSize:(nullable NSString *)chatSize chatCloseDelaySeconds:(NSInteger)chatCloseDelaySeconds tokenProvider:(void (^ _Nullable)(void (^done)(NSString * _Nullable token)))tokenProvider;
++ (nullable GraineObjC *)configureWithBaseUrl:(NSString *)baseUrl publishableKey:(NSString *)publishableKey appVersion:(nullable NSString *)appVersion debug:(BOOL)debug endOnBackground:(BOOL)endOnBackground captureTaps:(BOOL)captureTaps transport:(nullable NSString *)transport variablesJSON:(nullable NSString *)variablesJSON name:(NSString *)name chatSize:(nullable NSString *)chatSize chatCloseDelaySeconds:(NSInteger)chatCloseDelaySeconds tokenProvider:(void (^ _Nullable)(void (^done)(NSString * _Nullable token)))tokenProvider pageGuide:(BOOL)pageGuide;
 + (nullable GraineObjC *)current;
 + (nullable GraineObjC *)named:(NSString *)name;
 

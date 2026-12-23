@@ -69,6 +69,7 @@ internal object AndroidMapping {
         chatSize = c.chatSize?.let { chatSize(it) },
         chatCloseDelaySeconds = ChatCloseDelay.clamp(c.chatCloseDelaySeconds),
         tokenProvider = c.tokenProvider?.let { tokenProvider(it) },
+        pageGuide = c.pageGuide,
     )
 
     /**

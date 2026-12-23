@@ -1,3 +1,28 @@
+## 0.16.0
+
+- **The page guide works in your app, on Android and iOS from shared code.** Turn on **In your apps** under **Embed &
+  Widgets → Page guide**, and the agent shows people around your screens, as it does on your website: a ring closes in
+  on the control it means, a small tag beside it says what it is doing ("Ava · Tapping Continue"), and where you allow
+  it, it taps, types and chooses for them while they watch. There is no cursor on a phone. A touch of the person's own
+  stops it at once, and it does nothing while your app is out of sight.
+- **It can highlight a control with a few words beside it**, such as "Best for small teams". Ring and note follow the
+  control as the screen scrolls, and the note keeps clear of the voice bar and the keyboard.
+- **It scrolls for them**: to a control that is out of view, and up, down, to the top or to the bottom when they ask. It
+  moves a Compose list through the marks in it, so mark something in each list it should scroll.
+- **Mark what it may see in Compose with `Modifier.graineTarget(…)`** (`inapp-kmp-compose`): a button with its tap, a
+  field with its text and `onText`, a switch with `onToggle`, a list with its options and `onChoose`.
+  `GraineGuidePrivate { … }` keeps a part of a screen from it, and `GraineGuide.register(…)` marks anything you draw
+  without Compose. Compose draws its own fields, so a field named like a password, a one-time code, a PIN such as a UPI
+  PIN, or card details is protected by its name; mark any other secret field `protected = true`.
+- **Your app decides.** `GraineGuide.beforeAction` is asked before every action, and only `true` lets it go.
+  `GraineGuide.onNavigate` opens your screens; without it, the guide opens none. A chat your app shows itself gets
+  `GraineGuide.onStepAside`; the SDK's own chat folds back to the bar on a phone by itself.
+- Nothing changes until you turn it on in the dashboard; `GraineConfig(..., pageGuide = false)` keeps it off in a
+  build. Builds on the platforms' 0.16.0: link `GraineInApp` and `GraineInAppRTC` 0.16.0 in your iOS app; the Android
+  side builds on `ai.graine:inapp-android` 0.16.0. Update `inapp-kmp` and `inapp-kmp-compose` together.
+- **Set the iOS packages to 0.16.0 in Xcode in the same update.** Gradle and Xcode resolve them separately. With an
+  older `GraineInApp` the iPhone app's link stops at `Undefined symbol '_OBJC_CLASS_$_GraineObjCGuide'`.
+
 ## 0.15.13
 
 - **An app on kotlinx-datetime 0.7 or newer runs with the SDK.** From 0.7 on, that library has no time type of its own:

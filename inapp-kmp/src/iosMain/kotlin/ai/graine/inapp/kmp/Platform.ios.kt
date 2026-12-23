@@ -31,7 +31,13 @@ internal actual fun createPlatformEngine(config: GraineConfig, name: String): Gr
     // The iOS SDK's agent under that name: made here, or the one the app already configured from Swift.
     // Server tokens ride the selector that carries the provider (new in 0.14.4, with the chat's size and close delay);
     // without them, without a chat size, the selector every facade answers.
+    // An app that keeps the page guide off says so on the selector new in 0.16.0; every other app on the ones before.
     val facade = when {
+        !config.pageGuide -> GraineObjC.configureWithBaseUrl(
+            config.baseUrl, config.publishableKey, config.appVersion, config.debug, config.endOnBackground, config.captureTaps,
+            config.transport?.wire, variables, name, size?.wire, ChatCloseDelay.clamp(config.chatCloseDelaySeconds).toLong(),
+            provider?.let { IosTokens.block(it) }, false,
+        )
         provider != null -> GraineObjC.configureWithBaseUrl(
             config.baseUrl, config.publishableKey, config.appVersion, config.debug, config.endOnBackground, config.captureTaps,
             config.transport?.wire, variables, name, size?.wire, ChatCloseDelay.clamp(config.chatCloseDelaySeconds).toLong(),

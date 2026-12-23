@@ -2,7 +2,7 @@ package ai.graine.inapp.kmp
 
 /** This library's version: what it says it is, the same on Android and iOS. */
 object GraineKmpVersion {
-    const val NAME = "0.15.13"
+    const val NAME = "0.16.0"
 }
 
 /**
@@ -67,6 +67,16 @@ data class GraineConfig(
      * the default, sends none. New in 0.14.4.
      */
     val tokenProvider: (suspend () -> String?)? = null,
+    /**
+     * The page guide in this app: on, the default, the guide works here once
+     * the dashboard turns it on for apps (Embed & Widgets → Page guide → In
+     * your apps). It sees only what you mark (`Modifier.graineTarget`,
+     * [GraineGuide.register]) and acts only as the dashboard and your veto
+     * ([GraineGuide.beforeAction]) allow. False keeps it off in this build,
+     * whatever the dashboard says: nothing is offered, sent or drawn. On iOS
+     * it needs the GraineInApp of this version. New in 0.16.0.
+     */
+    val pageGuide: Boolean = true,
 )
 
 /** How the voice bar's audio travels. */
