@@ -2,7 +2,7 @@ package ai.graine.inapp.kmp
 
 /** This library's version: what it says it is, the same on Android and iOS. */
 object GraineKmpVersion {
-    const val NAME = "0.16.0"
+    const val NAME = "0.16.1"
 }
 
 /**
@@ -25,7 +25,7 @@ data class GraineConfig(
     /** End a live conversation when the app goes to the background. On by default; you want it on. */
     val endOnBackground: Boolean = true,
     /**
-     * Log the SDK's traffic with Graine — keys only, never values — to logcat
+     * Log the SDK's traffic with Graine — never a word or a value — to logcat
      * (tag "Graine") and the iOS console. Off by default; turn it on in debug builds.
      */
     val debug: Boolean = false,
