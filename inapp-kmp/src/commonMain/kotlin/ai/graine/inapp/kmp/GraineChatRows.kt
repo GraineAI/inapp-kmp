@@ -40,9 +40,9 @@ sealed class GraineChatRow {
      */
     data class NewConversation(val before: String, val index: Int) : GraineChatRow() {
         override val key: String get() = "fresh-$before"
-        /** What it says: "Disconnected · new conversation". */
+        /** What it says: "New conversation". */
         val label: String get() = GraineChatRows.NEW_CONVERSATION
-        /** What a screen reader says for it: "Disconnected. A new conversation started." */
+        /** What a screen reader says for it: "A new conversation started." */
         val spoken: String get() = GraineChatRows.NEW_CONVERSATION_SPOKEN
     }
 }
@@ -54,7 +54,7 @@ sealed class GraineChatRow {
  * 6:05 PM" row for a run of voice turns on one day; a day separator —
  * Today, Yesterday, a date — before the first row when it is not from today,
  * and wherever the device's day changes between rows; and, given
- * `Graine.chat.newConversationBefore`, a "Disconnected · new conversation"
+ * `Graine.chat.newConversationBefore`, a "New conversation"
  * row where a new conversation began. A conversation all from today draws
  * exactly what it always did.
  */
@@ -63,9 +63,9 @@ object GraineChatRows {
     private val months = listOf("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 
     /** The row where a new conversation began under earlier lines ([GraineChatRow.NewConversation]). */
-    const val NEW_CONVERSATION = "Disconnected · new conversation"
+    const val NEW_CONVERSATION = "New conversation"
     /** What a screen reader says for it. */
-    const val NEW_CONVERSATION_SPOKEN = "Disconnected. A new conversation started."
+    const val NEW_CONVERSATION_SPOKEN = "A new conversation started."
 
     /** The rows for [turns] (oldest first), on the days of [zone] — the device's own unless a test says otherwise. */
     fun build(

@@ -119,7 +119,7 @@ internal interface AndroidPort {
     val chatPinned: NativeChatPin?
     /** Graine ended the conversation itself and nothing is connecting again yet (GraineChat.disconnected). */
     val chatDisconnected: Boolean
-    /** The turns a "Disconnected · new conversation" row goes before (GraineChat.newConversationBefore). */
+    /** The turns a "New conversation" row goes before (GraineChat.newConversationBefore). */
     val chatNewConversationBefore: List<String>
     /** The chat's current session's id (GraineChat.sessionId). */
     val chatSessionId: String?

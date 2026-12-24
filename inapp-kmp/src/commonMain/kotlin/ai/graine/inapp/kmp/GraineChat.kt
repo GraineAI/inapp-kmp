@@ -455,7 +455,7 @@ class GraineChat internal constructor(private val agent: GraineAgent) {
 
     /**
      * Where Graine began a new conversation under earlier lines — the ids of
-     * the turns a "Disconnected · new conversation" row goes before, oldest
+     * the turns a "New conversation" row goes before, oldest
      * first; empty when there are none. The SDK's chat draws the row; a chat
      * of your own gets it from [GraineChatRows.build]. Never turns: [turns]
      * does not change for them, and [newConversation] or [clear] takes them

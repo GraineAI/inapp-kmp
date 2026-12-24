@@ -171,8 +171,8 @@ class PublicStateTest {
         val row = rows[4] as GraineChatRow.NewConversation
         assertEquals("c", row.before)
         assertEquals(2, row.index)
-        assertEquals("Disconnected · new conversation", row.label)
-        assertEquals("Disconnected. A new conversation started.", row.spoken)
+        assertEquals("New conversation", row.label)
+        assertEquals("A new conversation started.", row.spoken)
         assertEquals(GraineChatRows.build(turns, now, utc), GraineChatRows.build(turns, emptyList(), now, utc), "no markers: the rows as before")
         assertTrue(GraineChatRows.build(turns, listOf("a"), now, utc).none { it is GraineChatRow.NewConversation }, "nothing earlier to set apart")
         // A marked voice turn starts a call row of its own.

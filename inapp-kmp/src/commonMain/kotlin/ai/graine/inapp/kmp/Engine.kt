@@ -207,7 +207,7 @@ internal data class ChatExtras(
     val ended: Boolean = false,
     val rating: GraineChatRating? = null,
     val pinned: GraineChatPin? = null,
-    /** The turns a "Disconnected · new conversation" row goes before, oldest first. */
+    /** The turns a "New conversation" row goes before, oldest first. */
     val newConversationBefore: List<String> = emptyList(),
     /** The chat's current session's id; null until Graine names it, and from a platform SDK that predates it. */
     val sessionId: String? = null,
