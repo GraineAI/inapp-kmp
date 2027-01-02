@@ -32,4 +32,5 @@ xcrun --sdk iphonesimulator swiftc \
   -swift-version 5 -module-name GraineInApp -parse-as-library \
   -emit-library -static -Onone \
   -o "$out/libGraineInApp.a" "${files[@]}" >&2
-echo "-L$out -lGraineInApp -L/usr/lib/swift -rpath /usr/lib/swift"
+# -ObjC: every file of it, as in an app. Without it the linker leaves out a file that only extends a class (the views).
+echo "-ObjC -L$out -lGraineInApp -L/usr/lib/swift -rpath /usr/lib/swift"

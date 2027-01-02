@@ -140,6 +140,18 @@ object GraineViews {
         facade(agent).voiceBarViewControllerWithName(name, onClose) as UIViewController
 
     /**
+     * The same bar for a layout that draws it only inside the room it gives, as Compose does. `onReach` hears, on the
+     * main thread, the room the bar takes, in points from the lower edge of its view: `height`, about 90 alone and more with
+     * its chat or a component above it, and `lift`, how far the keyboard has raised it. Give the view both together and
+     * keep its lower edge where it is. An iOS SDK from before 0.16.4 does not say: `onReach` is never called.
+     */
+    fun voiceBar(name: String?, onReach: (height: Double, lift: Double) -> Unit, onClose: (() -> Unit)?, agent: String = Graine.DEFAULT_AGENT): UIViewController {
+        val f = facade(agent)
+        if (!f.respondsToSelector(IosEngine.VOICE_BAR_REACH)) return voiceBar(name, onClose, agent)
+        return f.voiceBarViewControllerWithName(name, onReach, onClose) as UIViewController
+    }
+
+    /**
      * A view that draws the agent's face during calls whose agent has one (the
      * iOS SDK's GraineAvatarView) — transparent when there is none; null with
      * an iOS SDK from before the face.

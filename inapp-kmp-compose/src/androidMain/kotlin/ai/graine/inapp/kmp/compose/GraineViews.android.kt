@@ -38,9 +38,11 @@ actual fun GraineChat(modifier: Modifier, onClose: (() -> Unit)?, agent: String)
     val native = nativeAgent(agent) ?: return
     val close by rememberUpdatedState(onClose)
     AndroidView(
-        factory = { context -> GraineChatView(context).apply { source = native.chat; this.onClose = { close?.invoke() } } },
+        factory = { context ->
+            HeldTouches(context).apply { addView(GraineChatView(context).apply { source = native.chat; this.onClose = { close?.invoke() } }) }
+        },
         modifier = modifier,
-        update = { view -> if (view.source !== native.chat) view.source = native.chat },
+        update = { held -> (held.getChildAt(0) as GraineChatView).let { if (it.source !== native.chat) it.source = native.chat } },
     )
 }
 
@@ -74,14 +76,15 @@ actual fun GraineAgentBar(modifier: Modifier, name: String?, onClose: (() -> Uni
     // The voice engine lives in an activity's window; the bar's own activity is the one in front.
     LaunchedEffect(activity, native) { activity?.let { native.voice.attach(it) } }
     val close by rememberUpdatedState(onClose)
+    val rise = remember { BarRise() }
     AndroidView(
         factory = { context ->
-            GraineAgentBarView(context).apply { graine = native; this.name = name; this.onClose = { close?.invoke() } }
+            BarStand(GraineAgentBarView(context).apply { graine = native; this.name = name; this.onClose = { close?.invoke() } }, rise)
         },
-        modifier = modifier,
-        update = { bar ->
-            bar.graine = native
-            bar.name = name
+        modifier = modifier.barPlace(rise),
+        update = { stand ->
+            stand.bar.graine = native
+            stand.bar.name = name
         },
     )
 }

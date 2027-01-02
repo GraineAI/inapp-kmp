@@ -246,6 +246,14 @@ class IosEngineTest {
         assertTrue(heard.voice?.muted == true)
     }
 
+    /** The Compose bar binds to it by name: an iOS SDK without it would leave the chat cut to the bar's strip. */
+    @Test
+    fun theVoiceBarThatSaysItsRoomIsInTheIosSdk() {
+        val facade = assertNotNull(GraineObjC.current())
+        assertTrue(facade.respondsToSelector(IosEngine.VOICE_BAR_REACH))
+        assertNotNull(facade.voiceBarViewControllerWithName("Tara", { _, _ -> }, null))
+    }
+
     // ── your app and your users (0.14.4), through the facade's own selectors ──
 
     private val contract: Map<String, Any?> by lazy { Json.obj(APP_IDENTITY_JSON) ?: error("app-identity.json is not JSON") }

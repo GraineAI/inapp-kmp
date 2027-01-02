@@ -45,9 +45,10 @@ actual fun GraineCallScreen(modifier: Modifier) {
 actual fun GraineAgentBar(modifier: Modifier, name: String?, onClose: (() -> Unit)?, agent: String) {
     if (Graine.agent(agent) == null) return
     val close by rememberUpdatedState(onClose)
+    val reach = rememberBarReach()
     UIKitViewController(
-        factory = { GraineViews.voiceBar(name, { close?.invoke() }, agent) },
-        modifier = modifier,
+        factory = { GraineViews.voiceBar(name, reach::heard, { close?.invoke() }, agent) },
+        modifier = modifier.barPlace(reach),
         properties = accessible,
     )
 }

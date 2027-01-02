@@ -159,6 +159,8 @@ NS_ASSUME_NONNULL_BEGIN
 - (NSObject *)chatViewControllerWithOnClose:(void (^ _Nullable)(void))onClose;
 - (NSObject *)callViewController;
 - (NSObject *)voiceBarViewControllerWithName:(nullable NSString *)name onClose:(void (^ _Nullable)(void))onClose;
+// The bar that says how much room it takes (iOS SDK 0.16.4; asked for with respondsToSelector: before its use).
+- (NSObject *)voiceBarViewControllerWithName:(nullable NSString *)name onReach:(void (^)(double height, double lift))onReach onClose:(void (^ _Nullable)(void))onClose;
 @property (nonatomic, readonly) NSString *avatarStateJSON;
 - (GraineObjCRegistration *)observeAvatar:(void (^)(NSString *json))observer;
 - (NSObject *)avatarView;

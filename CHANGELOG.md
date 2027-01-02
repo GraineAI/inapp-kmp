@@ -1,3 +1,34 @@
+## 0.16.4
+
+- **The voice bar's chat opens whole in a Compose app, and works wherever the person leaves the bar**, on Android and on
+  the iPhone. With `GraineAgentBar()` in a strip at the bottom of your layout, part of the chat could be cut off or not
+  answer a tap. The bar now rises over that strip as far as it needs, your layout keeps its size, and a touch beside the
+  bar goes to your app.
+- **In a typed chat, the guide's answer stays in sight.** The ring stays on what the agent points at until the person
+  touches the screen, writes again or is shown something else, for up to 30 seconds. While the chat is folded back to the
+  bar, the agent's words stand on a card above it. A tap on the card brings the chat back, and the card gives way when it
+  would cover what is ringed.
+- **After a tap, the agent is told which screen opened.** The guide waits for the next screen to be there and sends what
+  it shows before the agent speaks again, so your agent says something is in the basket when the basket shows it. Call
+  `Graine.setScreen` with a title on each of your screens, and the agent hears that name too.
+- **What the guide shows comes out from behind the voice bar.** When your list runs on under the bar, or under the agent's
+  words above it, the guide scrolls the element clear of both before it rings it.
+- **The chat steps aside when it is in the way, whatever its size.** On a phone it folds back to the bar while the guide
+  shows something, the small window on Android too. On a tablet, a chat that fills the screen folds the same way, and one
+  that stands beside your app folds only when it, or the keyboard, covers what the guide is about to show.
+- **Fixed on the iPhone: VoiceOver reaches the voice bar, the chat and the call screen.** In a Compose app it reached none
+  of their controls. In a sheet, a panel and a full screen it now reads the whole chat.
+- **Fixed on the iPhone: a large or full-screen chat** keeps its header in sight while the person types, with the message
+  field right above the keyboard, and the guide scrolls your app's list while it is open.
+- **Fixed on Android: the keyboard closes with the chat**, and the voice bar no longer rises twice above the keyboard in
+  an app that moves its own screen above it, with `imePadding()` for example.
+- **Fixed on Android: the guide's first action works with a big chat open.** With the chat as a sheet or a full screen,
+  the first thing the guide did after a message was refused, and the person had to ask again.
+- **For a layout of your own on the iPhone**, `GraineViews.voiceBar(name, onReach, onClose, agent)` is new: it says how
+  much room the bar takes. `GraineAgentBar()` uses it for you.
+- There is nothing to change in your code. Set the iOS packages to 0.16.4 in Xcode in the same update: the iPhone's half
+  of these changes is in them. Update `inapp-kmp` and `inapp-kmp-compose` together.
+
 ## 0.16.3
 
 - **On Android, an app with two agents no longer closes by itself on a first launch.** When two agents used the same

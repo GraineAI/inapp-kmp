@@ -496,6 +496,7 @@ internal class IosEngine(private val facade: GraineObjC) : GraineEngine {
         private val SET_STAGE_CALLS = NSSelectorFromString("setStageCalls:")
         private val SET_STAGE_CHAT = NSSelectorFromString("setStageChat:")
         internal val AVATAR_STAGE_VIEW = NSSelectorFromString("avatarStageViewControllerWithName:role:calls:onChat:onClose:")
+        internal val VOICE_BAR_REACH = NSSelectorFromString("voiceBarViewControllerWithName:onReach:onClose:")
         // New in the facade in 0.14.3 (asked for before each use).
         private val PAST_SESSIONS_JSON = NSSelectorFromString("pastSessionsJSON")
         private val REFRESH_PAST_SESSIONS = NSSelectorFromString("refreshPastSessions")

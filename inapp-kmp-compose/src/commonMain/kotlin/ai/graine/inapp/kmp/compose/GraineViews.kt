@@ -42,8 +42,10 @@ expect fun GraineCallScreen(modifier: Modifier = Modifier)
 
 /**
  * The voice bar: the agent talking inside the app, beside the screen it talks
- * about. It fills the area it is given and draws the bar at its bottom — give
- * it a band at the bottom of your layout. It mounts the voice engine itself.
+ * about. It is as wide as the area it is given and stands on its lower edge —
+ * give it the bottom of your layout. Its chat, a component and the bar itself
+ * above the keyboard rise over that area as far as they need; a touch beside
+ * the bar is your app's. It mounts the voice engine itself.
  * Its chat opens at the size `Graine.chat.open(size)` asked for, else
  * `GraineConfig.chatSize`, else the dashboard's (a sheet or the whole screen
  * for large and full, over the app).
